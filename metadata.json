@@ -1,0 +1,6 @@
+{
+  "name": "K-CIP — Karmayogi Competency Intelligence Platform",
+  "description": "Competency intelligence, source-grounded assessment, and practical workplace task verification for India's Official Statistical System (SIH26101)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

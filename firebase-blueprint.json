@@ -1,0 +1,280 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with role-based access for K-CIP Karmayogi platform",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Official or personal email of the officer"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the user or officer"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["employee", "admin"],
+          "description": "System role: employee or admin"
+        },
+        "designation": {
+          "type": "string",
+          "description": "Official designation or post"
+        },
+        "cadreNumber": {
+          "type": "string",
+          "description": "Cadre identification number"
+        },
+        "department": {
+          "type": "string",
+          "description": "Government department or wing"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp when the profile was created"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp when the profile was last updated"
+        }
+      },
+      "required": ["id", "email", "name", "role"]
+    },
+    "Competency": {
+      "title": "Competency",
+      "description": "Master competency record in official MoSPI cadre framework",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "departmentPriority": { "type": "string", "enum": ["Critical", "High", "Medium", "Low"] }
+      },
+      "required": ["id", "name", "category"]
+    },
+    "UserCompetency": {
+      "title": "UserCompetency",
+      "description": "Officer competency status with current level, gap, priority, and decay metrics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "competencyId": { "type": "string" },
+        "requiredLevel": { "type": "number" },
+        "currentLevel": { "type": "number" },
+        "gap": { "type": "number" },
+        "confidence": { "type": "number" },
+        "priority": { "type": "string", "enum": ["Critical", "High", "Medium", "Low", "None"] },
+        "lastDemonstrated": { "type": "string" },
+        "decayRisk": { "type": "string", "enum": ["Critical", "High", "Moderate", "Low", "Safe"] },
+        "evidenceIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId", "competencyId", "requiredLevel", "currentLevel", "gap", "confidence", "priority", "lastDemonstrated", "decayRisk", "evidenceIds"]
+    },
+    "Evidence": {
+      "title": "Evidence",
+      "description": "Evidence item verifying or calibrating officer competency",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "competencyId": { "type": "string" },
+        "userId": { "type": "string" },
+        "sourceType": { "type": "string" },
+        "sourceName": { "type": "string" },
+        "score": { "type": "number" },
+        "date": { "type": "string" },
+        "description": { "type": "string" },
+        "confidence": { "type": "number" }
+      },
+      "required": ["competencyId", "sourceType", "sourceName", "score", "date", "description", "confidence"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Learning course from iGOT, NSSTA, or TPAC",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "provider": { "type": "string" },
+        "competency": { "type": "string" },
+        "level": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "duration": { "type": "string" }
+      },
+      "required": ["id", "title", "provider", "competency", "level", "duration"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "Diagnostic or summative officer assessment",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "score": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["userId", "title", "score", "date"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Attempt log for source-grounded quizzes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "competencyId": { "type": "string" },
+        "score": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["userId", "score", "date"]
+    },
+    "PracticalTask": {
+      "title": "PracticalTask",
+      "description": "Workplace practical task scenario for verified competency",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "competencyId": { "type": "string" },
+        "scenario": { "type": "string" }
+      },
+      "required": ["id", "title", "competencyId"]
+    },
+    "PracticalEvaluation": {
+      "title": "PracticalEvaluation",
+      "description": "Official cadre verifier evaluation result",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "taskId": { "type": "string" },
+        "competencyId": { "type": "string" },
+        "score": { "type": "number" },
+        "isPassed": { "type": "boolean" },
+        "status": { "type": "string" },
+        "evaluationDate": { "type": "string" }
+      },
+      "required": ["userId", "taskId", "score", "isPassed", "status", "evaluationDate"]
+    },
+    "SkillHealth": {
+      "title": "SkillHealth",
+      "description": "Skill retention and Ebbinghaus decay metrics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "competencyId": { "type": "string" },
+        "retentionRate": { "type": "number" },
+        "riskCategory": { "type": "string" }
+      },
+      "required": ["userId", "competencyId", "retentionRate", "riskCategory"]
+    },
+    "FutureSkill": {
+      "title": "FutureSkill",
+      "description": "Strategic modernization skill forecast",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "skillName": { "type": "string" },
+        "relevanceScore": { "type": "number" },
+        "horizon": { "type": "string" }
+      },
+      "required": ["id", "skillName", "relevanceScore", "horizon"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Alert or cadre action notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "title", "timestamp", "read"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted registry of administrative UIDs",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the authorized administrator"
+        },
+        "email": {
+          "type": "string",
+          "description": "Email of the administrator"
+        },
+        "grantedAt": {
+          "type": "string",
+          "description": "Timestamp when admin privilege was recorded"
+        }
+      },
+      "required": ["userId", "email"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Stores user profiles with role-based access (employee or admin)"
+    },
+    "/competencies/{competencyId}": {
+      "schema": "Competency",
+      "description": "Official competency dictionary and standard frameworks"
+    },
+    "/userCompetencies/{userCompetencyId}": {
+      "schema": "UserCompetency",
+      "description": "Officer competency levels, gaps, priorities, confidence, and decay risk"
+    },
+    "/evidence/{evidenceId}": {
+      "schema": "Evidence",
+      "description": "Competency assessment and workplace task evidence records"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Training catalog records from iGOT and NSSTA"
+    },
+    "/assessments/{assessmentId}": {
+      "schema": "Assessment",
+      "description": "Diagnostic and milestone competency assessments"
+    },
+    "/quizAttempts/{quizAttemptId}": {
+      "schema": "QuizAttempt",
+      "description": "Officer quiz attempts and scores"
+    },
+    "/practicalTasks/{taskId}": {
+      "schema": "PracticalTask",
+      "description": "Practical workplace verification tasks and scenarios"
+    },
+    "/practicalEvaluations/{evaluationId}": {
+      "schema": "PracticalEvaluation",
+      "description": "Evaluations of submitted workplace artifacts by verifiers"
+    },
+    "/skillHealth/{skillHealthId}": {
+      "schema": "SkillHealth",
+      "description": "Decay tracker and skill health records"
+    },
+    "/futureSkills/{futureSkillId}": {
+      "schema": "FutureSkill",
+      "description": "Future skills and technological forecasts"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "Notification",
+      "description": "Officer and cadre notifications"
+    },
+    "/admins/{adminId}": {
+      "schema": "AdminRole",
+      "description": "Master list of authorized administrator UIDs"
+    }
+  }
+}

@@ -37,7 +37,7 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const DEMO_USERS = {
   employee: {
     email: 'officer.arun@mospi.gov.in',
-    password: 'Karmayogi@2026',
+    password: import.meta.env.VITE_DEMO_EMPLOYEE_PASSWORD || '',
     name: 'Arun Sharma, SSO',
     role: 'employee' as UserRole,
     designation: 'Senior Statistical Officer',
@@ -46,7 +46,7 @@ export const DEMO_USERS = {
   },
   admin: {
     email: 'director.admin@mospi.gov.in',
-    password: 'Karmayogi@2026',
+    password: import.meta.env.VITE_DEMO_ADMIN_PASSWORD || '',
     name: 'Dr. K. S. Rao',
     role: 'admin' as UserRole,
     designation: 'Cadre Controller & Director (Training)',
